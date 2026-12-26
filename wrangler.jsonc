@@ -1,0 +1,30 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "klyvanta-tax-legal",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-26",
+  "assets": {
+    "directory": "client/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "klyvanta-db",
+      "database_id": "85079265-e284-49f7-a4a7-0a7b3d865705"
+    }
+  ],
+  "vars": {
+    "NODE_ENV": "production",
+    "CLIENT_ORIGIN": "https://klyvanta-tax-legal.hackeryazama0772.workers.dev",
+    "ADMIN_EMAIL": "admin@klyvanta.local"
+  },
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  }
+}
