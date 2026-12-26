@@ -330,7 +330,7 @@ const SERVICES: SeedService[] = [
   {
     slug: 'contract-drafting-vetting',
     category: 'legal',
-    title: 'Contract Drafting & Vetting',
+    title: 'Contract Drafting & Legal Research',
     shortDescription: 'Precision drafting and redlining of Agreements, MOUs, NDAs, Vendor Contracts, and Founder Deeds.',
     fullDescription:
       'Protect commercial interests with unambiguous, enforceable contracts drafted for Indian law — covering payment safeguards, IP ownership, indemnities, confidentiality, and dispute clauses.',

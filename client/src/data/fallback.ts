@@ -40,7 +40,7 @@ export const TEAM_MEMBERS = [
     bio: 'She brings legal knowledge and professional advocacy experience to the company. She oversees legal affairs, regulatory compliance, contract review and documentation, while providing legal guidance to support corporate governance and responsible business operations.',
     portrait: '/images/adv-shivani-portrait.png',
     headshot: '/images/shivani-headshot.png',
-    focusAreas: ['District & High Court Advocacy', 'Contract Drafting & Vetting', 'Cheque Bounce (Sec. 138 NI Act)', 'Corporate & Employment Law'],
+    focusAreas: ['District & High Court Advocacy', 'Contract Drafting & Legal Research', 'Cheque Bounce (Sec. 138 NI Act)', 'Corporate & Employment Law'],
     phone: '9026589115',
   },
 ] as const;
@@ -293,7 +293,7 @@ export const FALLBACK_SERVICES: ServiceItem[] = [
     id: 18,
     slug: 'contract-drafting-vetting',
     category: 'legal',
-    title: 'Contract Drafting & Vetting',
+    title: 'Contract Drafting & Legal Research',
     shortDescription: 'Precision drafting and redlining of Agreements, MOUs, NDAs, and Vendor Contracts.',
     fullDescription: 'Protect commercial interests with unambiguous, enforceable contracts drafted for Indian law.',
     deliverables: ['Custom drafting / redline review', 'Risk & negotiation highlights', 'Dispute & termination safeguards', 'Execution-ready copy'],
