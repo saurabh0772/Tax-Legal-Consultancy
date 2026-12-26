@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #071324;
+  --color-navy-900: #0b1d35;
+  --color-navy-800: #132c4f;
+  --color-navy-700: #1d3f6e;
+  --color-gold-600: #a67f28;
+  --color-gold-500: #c9a24b;
+  --color-gold-400: #dfc06e;
+  --color-gold-300: #ecd69c;
+  --color-ivory-50: #fdfcf9;
+  --color-ivory-100: #faf8f4;
+  --color-ivory-200: #f1ece2;
+  --color-stone-border: #e5dfd3;
+  --color-forest-700: #165e3a;
+  --color-crimson-800: #7a1c24;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-padding-top: 96px;
+    overflow-x: clip;
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      scroll-padding-top: 116px;
+    }
+  }
+
+  body {
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+  }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.gold-rule {
+  background: linear-gradient(90deg, transparent, #c9a24b, transparent);
+}
+
+.navy-glass {
+  background: rgba(11, 29, 53, 0.92);
+  backdrop-filter: blur(14px);
+}
+
+.ivory-glass {
+  background: rgba(253, 252, 249, 0.94);
+  backdrop-filter: blur(14px);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-modal-in {
+  animation: modalIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}

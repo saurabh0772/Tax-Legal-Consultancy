@@ -1,0 +1,18 @@
+{
+  "name": "klyvanta-tax-legal-consultancy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Klyvanta Tax & Legal Consultancy — Full-stack React, TypeScript, Express & SQLite web application",
+  "scripts": {
+    "dev": "node ./node_modules/concurrently/dist/bin/concurrently.js -n \"API,WEB\" -c \"yellow,cyan\" \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "install:all": "npm install && npm --prefix server install && npm --prefix client install",
+    "build": "npm --prefix client run build && npm --prefix server run build",
+    "start": "npm --prefix server run start",
+    "seed": "npm --prefix server run seed"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
