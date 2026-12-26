@@ -14,6 +14,7 @@ import FloatingActions from '../components/FloatingActions';
 import ServiceModal from '../components/ServiceModal';
 import ArticleModal from '../components/ArticleModal';
 import { fetchServices, fetchArticles, fetchFaqs } from '../lib/api';
+import { scrollToSection } from '../lib/scroll';
 import { FALLBACK_SERVICES, FALLBACK_ARTICLES, FALLBACK_FAQS } from '../data/fallback';
 import type { ServiceItem, ArticleItem, FaqItem } from '../types';
 
@@ -36,6 +37,13 @@ export default function HomePage() {
     serviceName?: string;
     message?: string;
   } | null>(null);
+
+  useEffect(() => {
+    if (window.location.hash) {
+      const target = window.location.hash;
+      setTimeout(() => scrollToSection(target), 80);
+    }
+  }, []);
 
   useEffect(() => {
     let active = true;

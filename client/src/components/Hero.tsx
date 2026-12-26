@@ -1,5 +1,6 @@
 import { ArrowRight, Scale, ShieldCheck, FileCheck2, Calculator, PhoneCall } from 'lucide-react';
 import { BRAND, TEAM_MEMBERS } from '../data/fallback';
+import { onSectionClick } from '../lib/scroll';
 
 export default function Hero() {
   return (
@@ -46,14 +47,16 @@ export default function Hero() {
             {/* Primary Actions */}
             <div className="mt-7 sm:mt-9 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
               <a
-                href="#contact"
+                href="/"
+                onClick={onSectionClick('contact')}
                 className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 rounded-md bg-gradient-to-r from-[#C9A24B] to-[#DFC06E] text-[#071324] text-sm font-semibold tracking-wide hover:brightness-105 transition-all shadow-[0_10px_28px_-8px_rgba(201,162,75,0.55)]"
               >
                 <span>Book a Consultation</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
               <a
-                href="#services"
+                href="/"
+                onClick={onSectionClick('services')}
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md border border-white/25 bg-white/5 hover:bg-white/12 text-white text-sm font-medium tracking-wide transition-all"
               >
                 <span>Explore Practice Areas</span>
@@ -109,7 +112,8 @@ export default function Hero() {
                 {TEAM_MEMBERS.map((member) => (
                   <a
                     key={member.id}
-                    href="#team"
+                    href="/"
+                    onClick={onSectionClick('team')}
                     className="group rounded-lg overflow-hidden border border-white/12 bg-[#071324]/70 hover:border-[#C9A24B]/55 transition-all"
                   >
                     <div className="aspect-[4/5] w-full overflow-hidden bg-[#132C4F]">
@@ -134,7 +138,8 @@ export default function Hero() {
               <div className="mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-white/65">
                 <span>WhatsApp: <strong className="text-white">{BRAND.whatsappDisplay}</strong></span>
                 <a
-                  href="#contact"
+                  href="/"
+                  onClick={onSectionClick('contact')}
                   className="text-[#DFC06E] hover:underline font-medium inline-flex items-center gap-1"
                 >
                   Schedule Call <ArrowRight className="w-3.5 h-3.5" />

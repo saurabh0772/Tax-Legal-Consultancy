@@ -3,6 +3,7 @@ import { Phone, Mail, Menu, X, Scale, MessageCircle, ShieldCheck } from 'lucide-
 import { Link } from 'react-router-dom';
 import KlyvantaLogo from './KlyvantaLogo';
 import { BRAND } from '../data/fallback';
+import { onSectionClick } from '../lib/scroll';
 
 const NAV_LINKS = [
   { label: 'Services', href: '#services' },
@@ -107,7 +108,11 @@ export default function Navbar() {
         }`}
       >
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 min-h-[64px] sm:min-h-[72px] flex items-center justify-between gap-3 py-2.5 sm:py-3">
-          <a href="#top" className="min-w-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A24B] rounded-lg">
+          <a
+            href="/"
+            onClick={onSectionClick('top')}
+            className="min-w-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A24B] rounded-lg"
+          >
             <KlyvantaLogo variant="dark" />
           </a>
 
@@ -115,7 +120,8 @@ export default function Navbar() {
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
-                href={link.href}
+                href="/"
+                onClick={onSectionClick(link.href)}
                 className="text-sm font-medium text-[#1F2D40] hover:text-[#A67F28] transition-colors relative group py-1 whitespace-nowrap"
               >
                 {link.label}
@@ -126,7 +132,8 @@ export default function Navbar() {
 
           <div className="hidden lg:flex items-center gap-3 shrink-0">
             <a
-              href="#contact"
+              href="/"
+              onClick={onSectionClick('contact')}
               className="inline-flex items-center justify-center px-5 py-2.5 rounded-md bg-[#0B1D35] text-white text-sm font-medium tracking-wide hover:bg-[#132C4F] border border-[#0B1D35] hover:border-[#C9A24B]/60 transition-all shadow-sm whitespace-nowrap"
             >
               Book Consultation
@@ -156,8 +163,8 @@ export default function Navbar() {
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.href}
-                  href={link.href}
-                  onClick={() => setMobileOpen(false)}
+                  href="/"
+                  onClick={onSectionClick(link.href, () => setMobileOpen(false))}
                   className="flex items-center min-h-[44px] px-3 py-2.5 rounded-md text-[15px] font-medium text-[#0B1D35] hover:bg-[#F1ECE2] transition-colors"
                 >
                   {link.label}
@@ -165,8 +172,8 @@ export default function Navbar() {
               ))}
               <div className="pt-3 mt-2 border-t border-[#E5DFD3] space-y-2.5">
                 <a
-                  href="#contact"
-                  onClick={() => setMobileOpen(false)}
+                  href="/"
+                  onClick={onSectionClick('contact', () => setMobileOpen(false))}
                   className="w-full min-h-[46px] flex items-center justify-center px-4 py-2.5 rounded-md bg-[#0B1D35] text-white text-sm font-semibold"
                 >
                   Book Consultation

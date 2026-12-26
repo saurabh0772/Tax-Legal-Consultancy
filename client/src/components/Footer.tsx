@@ -4,6 +4,7 @@ import { Phone, Mail, MessageCircle, ArrowRight, CheckCircle2 } from 'lucide-rea
 import KlyvantaLogo from './KlyvantaLogo';
 import { BRAND } from '../data/fallback';
 import { subscribeNewsletter } from '../lib/api';
+import { onSectionClick } from '../lib/scroll';
 
 export default function Footer() {
   const [email, setEmail] = useState('');
@@ -69,12 +70,12 @@ export default function Footer() {
           <div className="lg:col-span-2">
             <h4 className="font-serif text-lg text-white font-semibold mb-4">Practice Areas</h4>
             <ul className="space-y-2.5 text-sm">
-              <li><a href="#services" className="hover:text-[#DFC06E] transition-colors">GST &amp; ITC Support</a></li>
-              <li><a href="#services" className="hover:text-[#DFC06E] transition-colors">Income Tax (ITR)</a></li>
-              <li><a href="#services" className="hover:text-[#DFC06E] transition-colors">TDS Compliance</a></li>
-              <li><a href="#services" className="hover:text-[#DFC06E] transition-colors">Virtual CFO &amp; MIS</a></li>
-              <li><a href="#services" className="hover:text-[#DFC06E] transition-colors">Section 138 NI Act</a></li>
-              <li><a href="#services" className="hover:text-[#DFC06E] transition-colors">Court Representation</a></li>
+              <li><a href="/" onClick={onSectionClick('services')} className="hover:text-[#DFC06E] transition-colors">GST &amp; ITC Support</a></li>
+              <li><a href="/" onClick={onSectionClick('services')} className="hover:text-[#DFC06E] transition-colors">Income Tax (ITR)</a></li>
+              <li><a href="/" onClick={onSectionClick('services')} className="hover:text-[#DFC06E] transition-colors">TDS Compliance</a></li>
+              <li><a href="/" onClick={onSectionClick('services')} className="hover:text-[#DFC06E] transition-colors">Virtual CFO &amp; MIS</a></li>
+              <li><a href="/" onClick={onSectionClick('services')} className="hover:text-[#DFC06E] transition-colors">Section 138 NI Act</a></li>
+              <li><a href="/" onClick={onSectionClick('services')} className="hover:text-[#DFC06E] transition-colors">Court Representation</a></li>
             </ul>
           </div>
 
@@ -82,11 +83,11 @@ export default function Footer() {
           <div className="lg:col-span-2">
             <h4 className="font-serif text-lg text-white font-semibold mb-4">Firm</h4>
             <ul className="space-y-2.5 text-sm">
-              <li><a href="#entities" className="hover:text-[#DFC06E] transition-colors">Entity Support</a></li>
-              <li><a href="#process" className="hover:text-[#DFC06E] transition-colors">Our Process</a></li>
-              <li><a href="#team" className="hover:text-[#DFC06E] transition-colors">Leadership</a></li>
-              <li><a href="#insights" className="hover:text-[#DFC06E] transition-colors">Legal Updates</a></li>
-              <li><a href="#faq" className="hover:text-[#DFC06E] transition-colors">FAQ</a></li>
+              <li><a href="/" onClick={onSectionClick('entities')} className="hover:text-[#DFC06E] transition-colors">Entity Support</a></li>
+              <li><a href="/" onClick={onSectionClick('process')} className="hover:text-[#DFC06E] transition-colors">Our Process</a></li>
+              <li><a href="/" onClick={onSectionClick('team')} className="hover:text-[#DFC06E] transition-colors">Leadership</a></li>
+              <li><a href="/" onClick={onSectionClick('insights')} className="hover:text-[#DFC06E] transition-colors">Legal Updates</a></li>
+              <li><a href="/" onClick={onSectionClick('faq')} className="hover:text-[#DFC06E] transition-colors">FAQ</a></li>
               <li><Link to="/admin" className="hover:text-[#DFC06E] transition-colors">Staff Portal</Link></li>
             </ul>
           </div>
