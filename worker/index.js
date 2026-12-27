@@ -30,7 +30,6 @@ const ALLOWED_MODES = new Set([
 const ALLOWED_STATUSES = new Set(['new', 'contacted', 'scheduled', 'closed']);
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const PHONE_RE = /^\+?[0-9\s-]+$/;
 const NAME_RE = /^[a-zA-Z][a-zA-Z\s.'-]*$/;
 const REF_RE = /^KLV-\d{4}-[A-F0-9]{6}$/;
 
@@ -177,16 +176,12 @@ function validateConsultation(body) {
   if (!EMAIL_RE.test(email) || email.length > 160) {
     issues.email = ['Please enter a valid email address.'];
   }
-  const phoneDigits = phone.replace(/\D/g, '');
-  if (!PHONE_RE.test(phone)) {
-    issues.phone = ['Phone number can contain only digits, spaces, hyphens, and an optional leading +.'];
-  } else if (phone.startsWith('+')) {
-    if (phoneDigits.length < 10 || phoneDigits.length > 15) {
-      issues.phone = ['Enter a valid international number (10 to 15 digits including country code).'];
-    }
-  } else if (phoneDigits.length !== 10) {
-    issues.phone = ['Please enter a valid 10-digit mobile number (or include country code with +).'];
+  const phoneNormalized = phone.replace(/\s+/g, '');
+  const match = phoneNormalized.match(/^(?:\+91)?([0-9]{10})$/);
+  if (!match) {
+    issues.phone = ['Please enter a valid 10-digit mobile number.'];
   }
+  const cleanPhone = match ? `+91 ${match[1]}` : phone;
   if (!ALLOWED_ENTITY_TYPES.has(entityType)) issues.entityType = ['Please select a valid entity type'];
   if (!ALLOWED_CATEGORIES.has(serviceCategory)) issues.serviceCategory = ['Please select a valid practice area'];
   if (!ALLOWED_MODES.has(preferredMode)) issues.preferredMode = ['Please select a valid consultation mode'];
@@ -199,7 +194,7 @@ function validateConsultation(body) {
   }
 
   return {
-    data: { fullName, email, phone, entityType, serviceCategory, serviceName, preferredDate, preferredMode, message },
+    data: { fullName, email, phone: cleanPhone, entityType, serviceCategory, serviceName, preferredDate, preferredMode, message },
   };
 }
 

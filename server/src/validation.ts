@@ -15,13 +15,9 @@ export const consultationSchema = z.object({
   phone: z
     .string()
     .trim()
-    .regex(/^\+?[0-9\s-]+$/, 'Phone number can contain only digits, spaces, hyphens, and an optional leading +.')
-    .refine((val) => {
-      const digits = val.replace(/\D/g, '');
-      return val.startsWith('+')
-        ? digits.length >= 10 && digits.length <= 15
-        : digits.length === 10;
-    }, 'Please enter a valid 10-digit mobile number (or 10–15 digits with leading + country code).'),
+    .transform((val) => val.replace(/\s+/g, ''))
+    .refine((val) => /^(?:\+91)?[0-9]{10}$/.test(val), 'Please enter a valid 10-digit mobile number.')
+    .transform((val) => `+91 ${val.slice(-10)}`),
   entityType: z.enum([
     'Individual / Salaried',
     'Proprietorship',

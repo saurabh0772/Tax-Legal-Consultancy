@@ -72,11 +72,12 @@ export default function BookingSection({ prefill }: BookingSectionProps) {
   const todayIso = new Date().toISOString().split('T')[0];
 
   function sanitizePhoneInput(raw: string): string {
-    // Allow optional leading '+' followed only by digits, spaces, or hyphens
-    const trimmedStart = raw.replace(/^\s+/, '');
-    const hasPlus = trimmedStart.startsWith('+');
-    const rest = trimmedStart.replace(/[^0-9\s-]/g, '');
-    return (hasPlus ? '+' : '') + rest;
+    let digits = raw.replace(/\D/g, '');
+    // If user pastes a full +91XXXXXXXXXX or 91XXXXXXXXXX number, trim leading 91
+    if (digits.length === 12 && digits.startsWith('91')) {
+      digits = digits.slice(2);
+    }
+    return digits.slice(0, 10);
   }
 
   function sanitizeNameInput(raw: string): string {
@@ -92,18 +93,9 @@ export default function BookingSection({ prefill }: BookingSectionProps) {
       next.fullName = 'Name can contain only letters, spaces, dots, hyphens, and apostrophes.';
     }
 
-    const phoneTrim = phone.trim();
-    const digitsOnly = phoneTrim.replace(/\D/g, '');
-    if (!phoneTrim) {
-      next.phone = 'Please enter your phone or WhatsApp number.';
-    } else if (!/^\+?[0-9\s-]+$/.test(phoneTrim)) {
-      next.phone = 'Phone number can contain only digits, spaces, hyphens, and an optional leading +.';
-    } else if (phoneTrim.startsWith('+')) {
-      if (digitsOnly.length < 10 || digitsOnly.length > 15) {
-        next.phone = 'Enter a valid international number (10 to 15 digits including country code).';
-      }
-    } else if (digitsOnly.length !== 10) {
-      next.phone = 'Please enter a valid 10-digit mobile number (or include country code with +).';
+    const phoneDigits = phone.replace(/\D/g, '');
+    if (phoneDigits.length !== 10) {
+      next.phone = 'Please enter a valid 10-digit mobile number.';
     }
 
     const emailTrim = email.trim();
@@ -160,7 +152,7 @@ export default function BookingSection({ prefill }: BookingSectionProps) {
       const res = await submitConsultation({
         fullName: fullName.trim(),
         email: email.trim(),
-        phone: phone.trim(),
+        phone: `+91 ${phone}`,
         entityType,
         serviceCategory,
         serviceName: serviceName.trim(),
@@ -452,29 +444,41 @@ export default function BookingSection({ prefill }: BookingSectionProps) {
                       <label htmlFor="phone" className="block text-xs font-semibold text-[#1D314B] mb-1.5">
                         Phone / WhatsApp *
                       </label>
-                      <input
-                        id="phone"
-                        type="tel"
-                        inputMode="tel"
-                        autoComplete="tel"
-                        required
-                        maxLength={18}
-                        value={phone}
-                        onChange={(e) => {
-                          setPhone(sanitizePhoneInput(e.target.value));
-                          if (fieldErrors.phone) setFieldErrors((p) => ({ ...p, phone: '' }));
-                        }}
-                        placeholder="9876543210 or +91 9876543210"
-                        aria-invalid={Boolean(fieldErrors.phone)}
-                        className={`w-full rounded-md bg-white border px-3.5 py-2.5 text-base sm:text-sm text-[#141E2D] focus:outline-none focus:ring-2 ${
+                      <div
+                        className={`flex items-stretch rounded-md bg-white border overflow-hidden focus-within:ring-2 transition-colors ${
                           fieldErrors.phone
-                            ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-200'
-                            : 'border-[#D8D1C2] focus:border-[#C9A24B] focus:ring-[#C9A24B]/20'
+                            ? 'border-rose-400 focus-within:border-rose-500 focus-within:ring-rose-200'
+                            : 'border-[#D8D1C2] focus-within:border-[#C9A24B] focus-within:ring-[#C9A24B]/20'
                         }`}
-                      />
-                      {fieldErrors.phone && (
-                        <p className="mt-1 text-xs text-rose-600">{fieldErrors.phone}</p>
-                      )}
+                      >
+                        <span
+                          className="inline-flex items-center px-3 bg-[#FAF8F4] border-r border-[#E5DFD3] text-sm font-semibold text-[#0B1D35] select-none shrink-0"
+                          aria-hidden="true"
+                        >
+                          +91
+                        </span>
+                        <input
+                          id="phone"
+                          type="tel"
+                          inputMode="numeric"
+                          pattern="[0-9]{10}"
+                          autoComplete="tel-national"
+                          required
+                          maxLength={10}
+                          value={phone}
+                          onChange={(e) => {
+                            setPhone(sanitizePhoneInput(e.target.value));
+                            if (fieldErrors.phone) setFieldErrors((p) => ({ ...p, phone: '' }));
+                          }}
+                          placeholder="9876543210"
+                          aria-invalid={Boolean(fieldErrors.phone)}
+                          className="w-full min-w-0 bg-white px-3 py-2.5 text-base sm:text-sm text-[#141E2D] focus:outline-none tracking-wide"
+                        />
+                      </div>
+                      <div className="mt-1 flex items-center justify-between gap-2 text-xs">
+                        <span className="text-rose-600">{fieldErrors.phone || ''}</span>
+                        <span className="text-[#7D8794] shrink-0">{phone.length}/10</span>
+                      </div>
                     </div>
                   </div>
 
