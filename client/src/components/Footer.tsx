@@ -1,5 +1,4 @@
 import { useState, type FormEvent } from 'react';
-import { Link } from 'react-router-dom';
 import { Phone, Mail, MessageCircle, ArrowRight, CheckCircle2 } from 'lucide-react';
 import KlyvantaLogo from './KlyvantaLogo';
 import { BRAND } from '../data/fallback';
@@ -88,7 +87,6 @@ export default function Footer() {
               <li><a href="/" onClick={onSectionClick('team')} className="hover:text-[#DFC06E] transition-colors">Leadership</a></li>
               <li><a href="/" onClick={onSectionClick('insights')} className="hover:text-[#DFC06E] transition-colors">Legal Updates</a></li>
               <li><a href="/" onClick={onSectionClick('faq')} className="hover:text-[#DFC06E] transition-colors">FAQ</a></li>
-              <li><Link to="/admin" className="hover:text-[#DFC06E] transition-colors">Staff Portal</Link></li>
             </ul>
           </div>
 

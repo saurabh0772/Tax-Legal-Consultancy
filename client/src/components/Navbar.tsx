@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Phone, Mail, Menu, X, Scale, MessageCircle, ShieldCheck } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Phone, Mail, Menu, X, Scale, MessageCircle } from 'lucide-react';
 import KlyvantaLogo from './KlyvantaLogo';
 import { BRAND } from '../data/fallback';
 import { onSectionClick } from '../lib/scroll';
@@ -87,14 +86,6 @@ export default function Navbar() {
               <MessageCircle className="w-3.5 h-3.5 shrink-0" />
               <span>WhatsApp</span>
             </a>
-            <Link
-              to="/admin"
-              className="hidden sm:inline-flex items-center gap-1 text-white/60 hover:text-[#DFC06E] transition-colors"
-              title="Staff Portal"
-            >
-              <ShieldCheck className="w-3.5 h-3.5" />
-              <span>Portal</span>
-            </Link>
           </div>
         </div>
       </div>
@@ -194,13 +185,6 @@ export default function Navbar() {
                     <MessageCircle className="w-3.5 h-3.5" /> WhatsApp
                   </a>
                 </div>
-                <Link
-                  to="/admin"
-                  onClick={() => setMobileOpen(false)}
-                  className="w-full min-h-[42px] flex items-center justify-center gap-1.5 px-4 py-2 rounded-md border border-[#E5DFD3] text-[#132C4F] text-sm font-medium"
-                >
-                  <ShieldCheck className="w-4 h-4 text-[#A67F28]" /> Staff Portal
-                </Link>
               </div>
             </div>
           </>
