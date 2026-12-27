@@ -511,7 +511,7 @@ async function seed() {
     console.log(`Seeded admin account: ${adminEmail}`);
   }
 
-  // Upsert services
+  // Upsert services so local SQLite stays in sync with seed updates
   for (const s of SERVICES) {
     const exists = queryOne(db, 'SELECT id FROM services WHERE slug = ?', [s.slug]);
     if (!exists) {
@@ -530,6 +530,25 @@ async function seed() {
           s.turnaround,
           s.featured ? 1 : 0,
           s.sortOrder,
+        ]
+      );
+    } else {
+      db.run(
+        `UPDATE services
+         SET category = ?, title = ?, short_description = ?, full_description = ?,
+             deliverables_json = ?, documents_json = ?, turnaround = ?, featured = ?, sort_order = ?
+         WHERE slug = ?`,
+        [
+          s.category,
+          s.title,
+          s.shortDescription,
+          s.fullDescription,
+          JSON.stringify(s.deliverables),
+          JSON.stringify(s.documents),
+          s.turnaround,
+          s.featured ? 1 : 0,
+          s.sortOrder,
+          s.slug,
         ]
       );
     }
