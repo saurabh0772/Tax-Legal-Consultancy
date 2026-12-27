@@ -52,6 +52,18 @@ export default function AdminPage() {
   const [loading, setLoading] = useState(false);
   const [saveMsg, setSaveMsg] = useState('');
 
+  useEffect(() => {
+    const prevTitle = document.title;
+    document.title = 'Admin Desk | Klyvanta';
+    const meta = document.querySelector('meta[name="robots"]');
+    const prevContent = meta?.getAttribute('content') || 'index, follow';
+    meta?.setAttribute('content', 'noindex, nofollow');
+    return () => {
+      document.title = prevTitle;
+      meta?.setAttribute('content', prevContent);
+    };
+  }, []);
+
   const loadDashboard = useCallback(
     async (activeToken: string, filter: string) => {
       if (!activeToken) return;
