@@ -2,11 +2,7 @@ import type { MouseEvent } from 'react';
 
 const CONTENT_TARGETS: Record<string, string> = {
   services: 'services-content',
-  entities: 'entities-content',
-  process: 'process-content',
   team: 'team-content',
-  insights: 'insights-content',
-  faq: 'faq-content',
   contact: 'contact-content',
 };
 
@@ -24,7 +20,7 @@ export function scrollToSection(id: string) {
     if (target) {
       const headerEl = document.querySelector('header');
       const headerHeight = headerEl ? headerEl.getBoundingClientRect().height : 104;
-      const gap = window.innerWidth >= 1024 ? 20 : 14;
+      const gap = preferredId ? (window.innerWidth >= 1024 ? 20 : 14) : 0;
       const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - headerHeight - gap);
       window.scrollTo({ top, behavior: 'smooth' });
     }
