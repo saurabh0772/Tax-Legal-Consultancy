@@ -18,7 +18,7 @@
   ],
   "vars": {
     "NODE_ENV": "production",
-    "CLIENT_ORIGIN": "https://klyvanta-tax-legal.hackeryazama0772.workers.dev",
+    "CLIENT_ORIGIN": "https://klyvantaconsultancy.com",
     "ADMIN_EMAIL": "admin@klyvanta.local"
   },
   "observability": {

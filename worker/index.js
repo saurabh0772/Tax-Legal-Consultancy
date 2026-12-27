@@ -133,7 +133,10 @@ function jsonResponse(data, status = 200, corsHeaders = {}) {
 function getCorsHeaders(request, env) {
   const origin = request.headers.get('Origin') || '';
   const allowedOrigin = env.CLIENT_ORIGIN || '';
-  const allow = origin && (origin === allowedOrigin || origin.endsWith('.workers.dev'))
+  const isCustomDomain =
+    origin === 'https://klyvantaconsultancy.com' ||
+    origin === 'https://www.klyvantaconsultancy.com';
+  const allow = origin && (origin === allowedOrigin || isCustomDomain || origin.endsWith('.workers.dev'))
     ? origin
     : allowedOrigin || '*';
   return {
