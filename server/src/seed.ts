@@ -498,17 +498,24 @@ const FAQS = [
 async function seed() {
   const db = await getDb();
 
-  // Seed admin user if absent
+  // Sync admin user with env credentials (replaces previous default admin if email changed)
   const adminEmail = (process.env.ADMIN_EMAIL || 'admin@klyvanta.local').toLowerCase();
   const adminPassword = process.env.ADMIN_PASSWORD || 'ChangeMe@Klyvanta2026';
   const existingAdmin = queryOne(db, 'SELECT id FROM admin_users WHERE email = ?', [adminEmail]);
   if (!existingAdmin) {
+    db.run('DELETE FROM admin_users WHERE email = ?', ['admin@klyvanta.local']);
     runSql(
       db,
       'INSERT INTO admin_users (email, name, password_hash, role) VALUES (?, ?, ?, ?)',
       [adminEmail, 'Klyvanta Admin', hashPassword(adminPassword), 'admin']
     );
     console.log(`Seeded admin account: ${adminEmail}`);
+  } else {
+    runSql(
+      db,
+      'UPDATE admin_users SET password_hash = ? WHERE email = ?',
+      [hashPassword(adminPassword), adminEmail]
+    );
   }
 
   // Upsert services so local SQLite stays in sync with seed updates

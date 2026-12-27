@@ -36,7 +36,7 @@ const STORAGE_KEY = 'klyvanta_admin_token';
 
 export default function AdminPage() {
   const [token, setToken] = useState<string>(() => localStorage.getItem(STORAGE_KEY) || '');
-  const [email, setEmail] = useState('admin@klyvanta.local');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [authError, setAuthError] = useState('');
   const [loggingIn, setLoggingIn] = useState(false);
@@ -147,7 +147,7 @@ export default function AdminPage() {
               Inquiry Management Desk
             </h1>
             <p className="text-xs text-[#647080] mt-1.5">
-              Default local credentials are configured in <code className="bg-[#EFE9DC] px-1 rounded">server/.env</code>.
+              Sign in with your authorized administrator credentials.
             </p>
           </div>
 
@@ -165,6 +165,7 @@ export default function AdminPage() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
+                placeholder="Enter admin email"
                 className="w-full rounded-md border border-[#D8D1C2] px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#C9A24B]"
               />
             </div>
