@@ -1,14 +1,27 @@
 import { z } from 'zod';
 
 export const consultationSchema = z.object({
-  fullName: z.string().trim().min(2, 'Please enter your full name').max(120),
-  email: z.string().trim().email('Please enter a valid email address').max(160),
+  fullName: z
+    .string()
+    .trim()
+    .min(2, 'Please enter your full name (at least 2 letters).')
+    .max(120)
+    .regex(/^[a-zA-Z][a-zA-Z\s.'-]*$/, 'Name can contain only letters, spaces, dots, hyphens, and apostrophes.'),
+  email: z
+    .string()
+    .trim()
+    .regex(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, 'Please enter a valid email address.')
+    .max(160),
   phone: z
     .string()
     .trim()
-    .min(8, 'Please enter a valid phone / WhatsApp number')
-    .max(20)
-    .regex(/^[+0-9\s\-()]+$/, 'Phone number contains invalid characters'),
+    .regex(/^\+?[0-9\s-]+$/, 'Phone number can contain only digits, spaces, hyphens, and an optional leading +.')
+    .refine((val) => {
+      const digits = val.replace(/\D/g, '');
+      return val.startsWith('+')
+        ? digits.length >= 10 && digits.length <= 15
+        : digits.length === 10;
+    }, 'Please enter a valid 10-digit mobile number (or 10–15 digits with leading + country code).'),
   entityType: z.enum([
     'Individual / Salaried',
     'Proprietorship',

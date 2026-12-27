@@ -62,11 +62,66 @@ export default function BookingSection({ prefill }: BookingSectionProps) {
 
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [confirmation, setConfirmation] = useState<{
     referenceCode: string;
     message: string;
   } | null>(null);
   const [copied, setCopied] = useState(false);
+
+  const todayIso = new Date().toISOString().split('T')[0];
+
+  function sanitizePhoneInput(raw: string): string {
+    // Allow optional leading '+' followed only by digits, spaces, or hyphens
+    const trimmedStart = raw.replace(/^\s+/, '');
+    const hasPlus = trimmedStart.startsWith('+');
+    const rest = trimmedStart.replace(/[^0-9\s-]/g, '');
+    return (hasPlus ? '+' : '') + rest;
+  }
+
+  function sanitizeNameInput(raw: string): string {
+    return raw.replace(/[^a-zA-Z\s.'-]/g, '');
+  }
+
+  function validateForm() {
+    const next: Record<string, string> = {};
+    const nameTrim = fullName.trim();
+    if (nameTrim.length < 2) {
+      next.fullName = 'Please enter your full name (at least 2 letters).';
+    } else if (!/^[a-zA-Z][a-zA-Z\s.'-]*$/.test(nameTrim)) {
+      next.fullName = 'Name can contain only letters, spaces, dots, hyphens, and apostrophes.';
+    }
+
+    const phoneTrim = phone.trim();
+    const digitsOnly = phoneTrim.replace(/\D/g, '');
+    if (!phoneTrim) {
+      next.phone = 'Please enter your phone or WhatsApp number.';
+    } else if (!/^\+?[0-9\s-]+$/.test(phoneTrim)) {
+      next.phone = 'Phone number can contain only digits, spaces, hyphens, and an optional leading +.';
+    } else if (phoneTrim.startsWith('+')) {
+      if (digitsOnly.length < 10 || digitsOnly.length > 15) {
+        next.phone = 'Enter a valid international number (10 to 15 digits including country code).';
+      }
+    } else if (digitsOnly.length !== 10) {
+      next.phone = 'Please enter a valid 10-digit mobile number (or include country code with +).';
+    }
+
+    const emailTrim = email.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailTrim)) {
+      next.email = 'Please enter a valid email address.';
+    }
+
+    if (preferredDate && preferredDate < todayIso) {
+      next.preferredDate = 'Please select today or a future date.';
+    }
+
+    if (message.trim().length < 10) {
+      next.message = 'Please describe your requirement in at least 10 characters.';
+    }
+
+    setFieldErrors(next);
+    return Object.keys(next).length === 0;
+  }
 
   // Lookup status state
   const [lookupCode, setLookupCode] = useState('');
@@ -96,18 +151,22 @@ export default function BookingSection({ prefill }: BookingSectionProps) {
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     setError('');
+    if (!validateForm()) {
+      setError('Please fix the highlighted fields before submitting.');
+      return;
+    }
     setSubmitting(true);
     try {
       const res = await submitConsultation({
-        fullName,
-        email,
-        phone,
+        fullName: fullName.trim(),
+        email: email.trim(),
+        phone: phone.trim(),
         entityType,
         serviceCategory,
-        serviceName,
+        serviceName: serviceName.trim(),
         preferredDate,
         preferredMode,
-        message,
+        message: message.trim(),
       });
       setConfirmation({
         referenceCode: res.referenceCode,
@@ -120,7 +179,16 @@ export default function BookingSection({ prefill }: BookingSectionProps) {
       setServiceName('');
       setPreferredDate('');
       setMessage('');
+      setFieldErrors({});
     } catch (err) {
+      const issues = (err as Error & { issues?: Record<string, string[]> }).issues;
+      if (issues) {
+        const mapped: Record<string, string> = {};
+        for (const [k, v] of Object.entries(issues)) {
+          if (v && v[0]) mapped[k] = v[0];
+        }
+        setFieldErrors(mapped);
+      }
       setError(
         err instanceof Error
           ? err.message
@@ -243,7 +311,8 @@ export default function BookingSection({ prefill }: BookingSectionProps) {
                 <input
                   type="text"
                   value={lookupCode}
-                  onChange={(e) => setLookupCode(e.target.value.toUpperCase())}
+                  maxLength={15}
+                  onChange={(e) => setLookupCode(e.target.value.toUpperCase().replace(/[^A-Z0-9-]/g, ''))}
                   placeholder="KLV-2026-XXXXXX"
                   className="flex-1 min-w-0 rounded-md bg-[#0B1D35] border border-white/20 px-3 py-2.5 sm:py-2 text-base sm:text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-[#DFC06E]"
                 />
@@ -334,7 +403,7 @@ export default function BookingSection({ prefill }: BookingSectionProps) {
                   </div>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-5">
+                <form onSubmit={handleSubmit} noValidate className="space-y-5">
                   <div className="border-b border-[#E5DFD3] pb-4">
                     <h3 className="font-serif font-semibold text-2xl sm:text-3xl text-[#0B1D35]">
                       Request a Confidential Consultation
@@ -360,11 +429,24 @@ export default function BookingSection({ prefill }: BookingSectionProps) {
                         id="fullName"
                         type="text"
                         required
+                        autoComplete="name"
+                        maxLength={120}
                         value={fullName}
-                        onChange={(e) => setFullName(e.target.value)}
+                        onChange={(e) => {
+                          setFullName(sanitizeNameInput(e.target.value));
+                          if (fieldErrors.fullName) setFieldErrors((p) => ({ ...p, fullName: '' }));
+                        }}
                         placeholder="Your full name"
-                        className="w-full rounded-md bg-white border border-[#D8D1C2] px-3.5 py-2.5 text-base sm:text-sm text-[#141E2D] focus:outline-none focus:border-[#C9A24B] focus:ring-2 focus:ring-[#C9A24B]/20"
+                        aria-invalid={Boolean(fieldErrors.fullName)}
+                        className={`w-full rounded-md bg-white border px-3.5 py-2.5 text-base sm:text-sm text-[#141E2D] focus:outline-none focus:ring-2 ${
+                          fieldErrors.fullName
+                            ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-200'
+                            : 'border-[#D8D1C2] focus:border-[#C9A24B] focus:ring-[#C9A24B]/20'
+                        }`}
                       />
+                      {fieldErrors.fullName && (
+                        <p className="mt-1 text-xs text-rose-600">{fieldErrors.fullName}</p>
+                      )}
                     </div>
                     <div>
                       <label htmlFor="phone" className="block text-xs font-semibold text-[#1D314B] mb-1.5">
@@ -373,12 +455,26 @@ export default function BookingSection({ prefill }: BookingSectionProps) {
                       <input
                         id="phone"
                         type="tel"
+                        inputMode="tel"
+                        autoComplete="tel"
                         required
+                        maxLength={18}
                         value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
-                        placeholder="+91 98XXXXXXXX"
-                        className="w-full rounded-md bg-white border border-[#D8D1C2] px-3.5 py-2.5 text-base sm:text-sm text-[#141E2D] focus:outline-none focus:border-[#C9A24B] focus:ring-2 focus:ring-[#C9A24B]/20"
+                        onChange={(e) => {
+                          setPhone(sanitizePhoneInput(e.target.value));
+                          if (fieldErrors.phone) setFieldErrors((p) => ({ ...p, phone: '' }));
+                        }}
+                        placeholder="9876543210 or +91 9876543210"
+                        aria-invalid={Boolean(fieldErrors.phone)}
+                        className={`w-full rounded-md bg-white border px-3.5 py-2.5 text-base sm:text-sm text-[#141E2D] focus:outline-none focus:ring-2 ${
+                          fieldErrors.phone
+                            ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-200'
+                            : 'border-[#D8D1C2] focus:border-[#C9A24B] focus:ring-[#C9A24B]/20'
+                        }`}
                       />
+                      {fieldErrors.phone && (
+                        <p className="mt-1 text-xs text-rose-600">{fieldErrors.phone}</p>
+                      )}
                     </div>
                   </div>
 
@@ -390,12 +486,25 @@ export default function BookingSection({ prefill }: BookingSectionProps) {
                       <input
                         id="email"
                         type="email"
+                        autoComplete="email"
                         required
+                        maxLength={160}
                         value={email}
-                        onChange={(e) => setEmail(e.target.value)}
+                        onChange={(e) => {
+                          setEmail(e.target.value);
+                          if (fieldErrors.email) setFieldErrors((p) => ({ ...p, email: '' }));
+                        }}
                         placeholder="you@company.com"
-                        className="w-full rounded-md bg-white border border-[#D8D1C2] px-3.5 py-2.5 text-base sm:text-sm text-[#141E2D] focus:outline-none focus:border-[#C9A24B] focus:ring-2 focus:ring-[#C9A24B]/20"
+                        aria-invalid={Boolean(fieldErrors.email)}
+                        className={`w-full rounded-md bg-white border px-3.5 py-2.5 text-base sm:text-sm text-[#141E2D] focus:outline-none focus:ring-2 ${
+                          fieldErrors.email
+                            ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-200'
+                            : 'border-[#D8D1C2] focus:border-[#C9A24B] focus:ring-[#C9A24B]/20'
+                        }`}
                       />
+                      {fieldErrors.email && (
+                        <p className="mt-1 text-xs text-rose-600">{fieldErrors.email}</p>
+                      )}
                     </div>
                     <div>
                       <label htmlFor="entityType" className="block text-xs font-semibold text-[#1D314B] mb-1.5">
@@ -457,10 +566,22 @@ export default function BookingSection({ prefill }: BookingSectionProps) {
                       <input
                         id="preferredDate"
                         type="date"
+                        min={todayIso}
                         value={preferredDate}
-                        onChange={(e) => setPreferredDate(e.target.value)}
-                        className="w-full rounded-md bg-white border border-[#D8D1C2] px-3.5 py-2.5 text-base sm:text-sm text-[#141E2D] focus:outline-none focus:border-[#C9A24B] focus:ring-2 focus:ring-[#C9A24B]/20"
+                        onChange={(e) => {
+                          setPreferredDate(e.target.value);
+                          if (fieldErrors.preferredDate) setFieldErrors((p) => ({ ...p, preferredDate: '' }));
+                        }}
+                        aria-invalid={Boolean(fieldErrors.preferredDate)}
+                        className={`w-full rounded-md bg-white border px-3.5 py-2.5 text-base sm:text-sm text-[#141E2D] focus:outline-none focus:ring-2 ${
+                          fieldErrors.preferredDate
+                            ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-200'
+                            : 'border-[#D8D1C2] focus:border-[#C9A24B] focus:ring-[#C9A24B]/20'
+                        }`}
                       />
+                      {fieldErrors.preferredDate && (
+                        <p className="mt-1 text-xs text-rose-600">{fieldErrors.preferredDate}</p>
+                      )}
                     </div>
                     <div>
                       <label htmlFor="preferredMode" className="block text-xs font-semibold text-[#1D314B] mb-1.5">
@@ -490,11 +611,24 @@ export default function BookingSection({ prefill }: BookingSectionProps) {
                       rows={4}
                       required
                       minLength={10}
+                      maxLength={2000}
                       value={message}
-                      onChange={(e) => setMessage(e.target.value)}
+                      onChange={(e) => {
+                        setMessage(e.target.value);
+                        if (fieldErrors.message) setFieldErrors((p) => ({ ...p, message: '' }));
+                      }}
                       placeholder="Please share a brief summary (e.g., notice date, business turnover range, agreement type, or court forum)..."
-                      className="w-full rounded-md bg-white border border-[#D8D1C2] px-3.5 py-2.5 text-base sm:text-sm text-[#141E2D] focus:outline-none focus:border-[#C9A24B] focus:ring-2 focus:ring-[#C9A24B]/20 resize-y"
+                      aria-invalid={Boolean(fieldErrors.message)}
+                      className={`w-full rounded-md bg-white border px-3.5 py-2.5 text-base sm:text-sm text-[#141E2D] focus:outline-none focus:ring-2 resize-y ${
+                        fieldErrors.message
+                          ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-200'
+                          : 'border-[#D8D1C2] focus:border-[#C9A24B] focus:ring-[#C9A24B]/20'
+                      }`}
                     />
+                    <div className="mt-1 flex items-center justify-between gap-2 text-xs">
+                      <span className="text-rose-600">{fieldErrors.message || ''}</span>
+                      <span className="text-[#7D8794] shrink-0">{message.trim().length}/2000</span>
+                    </div>
                   </div>
 
                   <button
