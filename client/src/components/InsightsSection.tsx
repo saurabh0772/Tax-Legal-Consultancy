@@ -31,7 +31,7 @@ export default function InsightsSection({ articles, onReadArticle }: InsightsSec
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div id="insights-content" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {articles.map((article) => (
             <article
               key={article.slug}

@@ -63,7 +63,7 @@ export default function HomePage() {
   function scrollToContact(nextPrefill: typeof prefill) {
     setPrefill(nextPrefill);
     setSelectedService(null);
-    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+    requestAnimationFrame(() => scrollToSection('contact'));
   }
 
   return (

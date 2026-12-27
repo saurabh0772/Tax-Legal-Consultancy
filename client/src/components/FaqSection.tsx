@@ -22,7 +22,7 @@ export default function FaqSection({ faqs }: FaqSectionProps) {
           <div className="h-px w-24 gold-rule mx-auto mt-5" />
         </div>
 
-        <div className="space-y-3">
+        <div id="faq-content" className="space-y-3">
           {faqs.map((faq) => {
             const isOpen = openId === faq.id;
             return (

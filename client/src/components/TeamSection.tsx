@@ -23,7 +23,7 @@ export default function TeamSection({ onConsultMember }: TeamSectionProps) {
           </p>
         </div>
 
-        <div className="mt-10 sm:mt-14 grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+        <div id="team-content" className="mt-10 sm:mt-14 grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
           {TEAM_MEMBERS.map((member) => (
             <article
               key={member.id}

@@ -41,7 +41,7 @@ export default function EntitySupport({ onSelectEntity }: EntitySupportProps) {
           </p>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3 sm:gap-4">
+        <div id="entities-content" className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3 sm:gap-4">
           {BUSINESS_ENTITIES.map((entity) => {
             const Icon = ENTITY_ICONS[entity.id as keyof typeof ENTITY_ICONS] || Building2;
             return (

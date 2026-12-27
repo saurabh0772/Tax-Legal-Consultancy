@@ -114,7 +114,7 @@ export default function ServicesSection({
         </div>
 
         {/* Three-Column Executive Overview Cards */}
-        <div className="mt-10 sm:mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+        <div id="services-content" className="mt-10 sm:mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {groupedByPillar.map(({ category, meta, items }) => {
             const Icon = meta.icon;
             return (

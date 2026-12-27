@@ -54,7 +54,7 @@ export default function ProcessSection() {
           <div className="h-px w-24 gold-rule mx-auto mt-5" />
         </div>
 
-        <div className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+        <div id="process-content" className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative">
           {STEPS.map((step) => (
             <div
               key={step.number}

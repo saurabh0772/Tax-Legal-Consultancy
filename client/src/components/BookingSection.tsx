@@ -174,7 +174,7 @@ export default function BookingSection({ prefill }: BookingSectionProps) {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+        <div id="contact-content" className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
           {/* Left Direct Channels + Status Lookup */}
           <div className="lg:col-span-5 space-y-5 sm:space-y-6 order-2 lg:order-1">
             <div className="rounded-xl border border-white/12 bg-white/[0.04] p-5 sm:p-6 space-y-4 sm:space-y-5">
